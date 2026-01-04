@@ -45,6 +45,31 @@ const config: Config = {
 
   // Global metadata
   headTags: [
+    // Preconnect to Google Fonts for faster font loading
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preconnect',
+        href: 'https://fonts.googleapis.com',
+      },
+    },
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preconnect',
+        href: 'https://fonts.gstatic.com',
+        crossorigin: 'anonymous',
+      },
+    },
+    // Preload the Google Fonts stylesheet for faster font loading
+    {
+      tagName: 'link',
+      attributes: {
+        rel: 'preload',
+        href: 'https://fonts.googleapis.com/css2?family=Plus+Jakarta+Sans:wght@400;500;600;700;800&family=Inter:wght@300;400;500;600;700&display=swap',
+        as: 'style',
+      },
+    },
     // Structured data for search engines
     {
       tagName: 'script',
@@ -55,7 +80,7 @@ const config: Config = {
         '@context': 'https://schema.org/',
         '@type': 'WebSite',
         name: 'Agentic Platform',
-        url: 'https://raphaelmansuy.github.io/the_agentic_platform/',
+        url: 'https://raphaelmansuy.github.io/agentic_platform_reference/',
       }),
     },
   ],
@@ -67,7 +92,7 @@ const config: Config = {
         docs: {
           sidebarPath: './sidebars.ts',
           // Update this to your repo
-          editUrl: 'https://github.com/raphaelmansuy/the_agentic_platform/tree/main/',
+          editUrl: 'https://github.com/raphaelmansuy/agentic_platform_reference/tree/main/',
           showLastUpdateAuthor: true,
           showLastUpdateTime: true,
         },
@@ -80,7 +105,7 @@ const config: Config = {
             description: 'Latest updates and articles from Agentic Platform',
           },
           // Update this to your repo
-          editUrl: 'https://github.com/raphaelmansuy/the_agentic_platform/tree/main/',
+          editUrl: 'https://github.com/raphaelmansuy/agentic_platform_reference/tree/main/',
           blogTitle: 'Blog',
           blogDescription: 'Latest updates and articles',
           postsPerPage: 10,
@@ -112,6 +137,21 @@ const config: Config = {
 
   // Additional plugins
   plugins: [
+    // Local search plugin
+    [
+      require.resolve('@easyops-cn/docusaurus-search-local'),
+      {
+        hashed: true,
+        language: ['en'],
+        highlightSearchTermsOnTargetPage: true,
+        explicitSearchResultPath: true,
+        docsRouteBasePath: '/docs',
+        blogRouteBasePath: '/blog',
+        indexDocs: true,
+        indexBlog: true,
+        indexPages: true,
+      },
+    ],
     // Ideal image plugin for WebP/AVIF compression
     [
       '@docusaurus/plugin-ideal-image',
@@ -191,9 +231,9 @@ const config: Config = {
     
     // SEO metadata
     metadata: [
-      {name: 'keywords', content: 'documentation, template, docusaurus, github pages'},
+      {name: 'keywords', content: 'agentic platform, AI agents, autonomous agents, LLM orchestration, agent architecture, MCP protocol, A2A protocol, AI infrastructure, production AI agents, agent reliability'},
       {name: 'twitter:card', content: 'summary_large_image'},
-      {name: 'twitter:site', content: '@yourusername'},
+      {name: 'twitter:site', content: '@raphaelmansuy'},
       {property: 'og:type', content: 'website'},
     ],
     
@@ -232,7 +272,7 @@ const config: Config = {
         {to: '/about', label: 'About', position: 'left'},
         // Right side items
         {
-          href: 'https://github.com/raphaelmansuy/the_agentic_platform',
+          href: 'https://github.com/raphaelmansuy/agentic_platform_reference',
           position: 'right',
           className: 'header-github-link',
           'aria-label': 'GitHub repository',
@@ -246,7 +286,7 @@ const config: Config = {
         alt: 'Agentic Platform Logo',
         src: 'img/logo.svg',
         srcDark: 'img/logo-dark.svg',
-        href: 'https://github.com/raphaelmansuy/the_agentic_platform',
+        href: 'https://github.com/raphaelmansuy/agentic_platform_reference',
         width: 160,
       },
       links: [
@@ -280,15 +320,11 @@ const config: Config = {
           items: [
             {
               label: 'GitHub Discussions',
-              href: 'https://github.com/raphaelmansuy/the_agentic_platform/discussions',
-            },
-            {
-              label: 'Discord',
-              href: 'https://discord.gg/your-invite-link',
+              href: 'https://github.com/raphaelmansuy/agentic_platform_reference/discussions',
             },
             {
               label: 'Twitter',
-              href: 'https://twitter.com/yourusername',
+              href: 'https://twitter.com/raphaelmansuy',
             },
           ],
         },
@@ -301,7 +337,7 @@ const config: Config = {
             },
             {
               label: 'GitHub',
-              href: 'https://github.com/raphaelmansuy/the_agentic_platform',
+              href: 'https://github.com/raphaelmansuy/agentic_platform_reference',
             },
             {
               label: 'About',

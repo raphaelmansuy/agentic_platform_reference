@@ -1,12 +1,12 @@
-# robots.txt for Docusaurus GitHub Pages Template
+# robots.txt for Agentic Platform Reference Architecture
 # https://www.robotstxt.org/robotstxt.html
 
 User-agent: *
 Allow: /
 
 # Sitemaps
-Sitemap: https://your-username.github.io/your-repo-name/sitemap.xml
+Sitemap: https://raphaelmansuy.github.io/agentic_platform_reference/sitemap.xml
 
-# Block crawling of specific paths (uncomment if needed)
+# Block crawling of specific paths
 # Disallow: /admin/
 # Disallow: /private/

@@ -37,7 +37,7 @@ Ready to explore? Head over to the [Reference Architecture Introduction](/docs/)
 
 ## Contributing
 
-We welcome contributions and feedback! If you'd like to improve this reference architecture, please check out our [GitHub repository](https://github.com/raphaelmansuy/the_agentic_platform).
+We welcome contributions and feedback! If you'd like to improve this reference architecture, please check out our [GitHub repository](https://github.com/raphaelmansuy/agentic_platform_reference).
 
 ## License
 

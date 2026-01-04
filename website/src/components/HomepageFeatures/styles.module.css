@@ -55,6 +55,24 @@
   border-color: var(--color-accent-light);
 }
 
+/* Subtle gradient accent on hover */
+.featureCard::before {
+  content: '';
+  position: absolute;
+  top: 0;
+  left: 0;
+  right: 0;
+  height: 4px;
+  background: linear-gradient(90deg, var(--color-accent) 0%, var(--color-accent-light) 100%);
+  opacity: 0;
+  transition: opacity var(--transition-base);
+  border-radius: 1.5rem 1.5rem 0 0;
+}
+
+.featureCard:hover::before {
+  opacity: 1;
+}
+
 [data-theme='dark'] .featureCard {
   background: var(--color-bg-secondary);
   border-color: var(--color-border);
