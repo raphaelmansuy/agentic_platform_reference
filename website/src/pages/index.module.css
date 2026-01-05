@@ -3,9 +3,13 @@
  * and scoped locally.
  */
 
+/* ============================================
+   PHASE 2: Hero Section Transformation
+   ============================================ */
+
 /* Hero Section */
 .heroBanner {
-  padding: 10rem 0 12rem;
+  padding: 8rem 0 10rem;
   text-align: center;
   position: relative;
   overflow: hidden;
@@ -13,41 +17,68 @@
   color: var(--color-text-primary);
 }
 
+/* Animated gradient orbs - top right */
 .heroBanner::before {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background-image: 
-    radial-gradient(circle at 2px 2px, var(--color-border) 1px, transparent 0);
-  background-size: 40px 40px;
-  mask-image: radial-gradient(ellipse at center, black, transparent 80%);
-  opacity: 0.4;
+  width: 600px;
+  height: 600px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.15) 0%,
+    transparent 70%
+  );
+  top: -300px;
+  right: -300px;
+  animation: float 20s ease-in-out infinite;
   pointer-events: none;
 }
 
-/* Subtle gradient overlay for premium feel */
+/* Animated gradient orbs - bottom left */
 .heroBanner::after {
   content: '';
   position: absolute;
-  top: 0;
-  left: 0;
-  right: 0;
-  bottom: 0;
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.03) 0%, rgba(139, 92, 246, 0.02) 50%, rgba(236, 72, 153, 0.02) 100%);
+  width: 500px;
+  height: 500px;
+  border-radius: 50%;
+  background: radial-gradient(
+    circle,
+    rgba(168, 85, 247, 0.12) 0%,
+    transparent 70%
+  );
+  bottom: -250px;
+  left: -250px;
+  animation: float 25s ease-in-out infinite reverse;
   pointer-events: none;
 }
 
+@keyframes float {
+  0%, 100% {
+    transform: translate(0, 0) scale(1);
+  }
+  33% {
+    transform: translate(30px, -30px) scale(1.05);
+  }
+  66% {
+    transform: translate(-20px, 20px) scale(0.95);
+  }
+}
+
 [data-theme='dark'] .heroBanner::before {
-  opacity: 0.15;
-  background-image: 
-    radial-gradient(circle at 2px 2px, var(--color-text-tertiary) 1px, transparent 0);
+  background: radial-gradient(
+    circle,
+    rgba(99, 102, 241, 0.08) 0%,
+    transparent 70%
+  );
 }
 
 [data-theme='dark'] .heroBanner::after {
-  background: linear-gradient(135deg, rgba(99, 102, 241, 0.08) 0%, rgba(139, 92, 246, 0.05) 50%, rgba(236, 72, 153, 0.03) 100%);
+  background: radial-gradient(
+    circle,
+    rgba(168, 85, 247, 0.06) 0%,
+    transparent 70%
+  );
 }
 
 .heroContent {
@@ -60,20 +91,30 @@
 }
 
 .heroTitle {
-  font-size: 5.5rem;
+  font-size: 4.5rem;
   font-weight: 800;
-  line-height: 1;
-  margin-bottom: 2rem;
+  line-height: 1.1;
+  letter-spacing: -0.04em;
+  margin-bottom: 1.5rem;
   color: var(--color-text-primary);
-  letter-spacing: -0.05em;
-  background: linear-gradient(135deg, var(--color-text-primary) 0%, var(--color-text-secondary) 100%);
+  background: linear-gradient(
+    135deg,
+    var(--color-text-primary) 0%,
+    var(--color-primary-600) 100%
+  );
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
 }
 
+@supports not (background-clip: text) {
+  .heroTitle {
+    color: var(--color-text-primary);
+  }
+}
+
 [data-theme='dark'] .heroTitle {
-  background: linear-gradient(135deg, #ffffff 0%, #94a3b8 100%);
+  background: linear-gradient(135deg, #ffffff 0%, #818cf8 100%);
   -webkit-background-clip: text;
   -webkit-text-fill-color: transparent;
   background-clip: text;
@@ -81,7 +122,7 @@
 
 .heroSubtitle {
   font-size: 1.5rem;
-  margin-bottom: 3.5rem;
+  margin-bottom: 3rem;
   line-height: 1.6;
   font-weight: 400;
   color: var(--color-text-secondary);
@@ -91,6 +132,62 @@
   letter-spacing: -0.01em;
 }
 
+/* Hero Visual - 3D Code Snippet Preview */
+.heroVisual {
+  margin: 3rem auto;
+  max-width: 600px;
+  perspective: 1000px;
+}
+
+.heroCard {
+  transform: rotateX(2deg) rotateY(-2deg);
+  transition: transform 0.6s cubic-bezier(0.4, 0, 0.2, 1);
+}
+
+.heroCard:hover {
+  transform: rotateX(0deg) rotateY(0deg) scale(1.02);
+}
+
+.codeSnippet {
+  background: var(--color-bg-secondary);
+  border: 1px solid var(--color-border);
+  border-radius: 1rem;
+  overflow: hidden;
+  box-shadow: 
+    0 20px 60px rgba(0, 0, 0, 0.12),
+    0 2px 8px rgba(0, 0, 0, 0.04);
+}
+
+.codeHeader {
+  padding: 0.875rem 1rem;
+  background: var(--color-bg-tertiary);
+  border-bottom: 1px solid var(--color-border);
+  display: flex;
+  gap: 0.5rem;
+}
+
+.codeDot {
+  width: 12px;
+  height: 12px;
+  border-radius: 50%;
+}
+
+.codeContent {
+  padding: 1.5rem;
+  font-size: 0.9375rem;
+  line-height: 1.7;
+  color: var(--color-text-secondary);
+  font-family: var(--ifm-code-font-family);
+  margin: 0;
+}
+
+.codeContent code {
+  background: none;
+  padding: 0;
+  border: none;
+  color: inherit;
+}
+
 .buttons {
   display: flex;
   align-items: center;
@@ -98,6 +195,7 @@
   gap: 1.5rem;
   flex-wrap: wrap;
 }
+
 
 /* CTA Section */
 .cta {
@@ -149,12 +247,16 @@
   }
   
   .heroTitle {
-    font-size: 3.5rem;
+    font-size: 3rem;
   }
   
   .heroSubtitle {
     font-size: 1.25rem;
-    margin-bottom: 2.5rem;
+    margin-bottom: 2rem;
+  }
+  
+  .heroVisual {
+    margin: 2rem auto;
   }
   
   .buttons {
@@ -177,6 +279,29 @@
   
   .ctaSubtitle {
     font-size: 1.125rem;
+  }
+}
+
+@media screen and (max-width: 768px) {
+  .heroBanner {
+    padding: 4rem 1rem;
+  }
+  
+  .heroTitle {
+    font-size: 2.5rem;
+  }
+  
+  .heroSubtitle {
+    font-size: 1.125rem;
+  }
+  
+  .codeContent {
+    padding: 1rem;
+    font-size: 0.8125rem;
+  }
+  
+  .buttons {
+    gap: 1rem;
   }
 }
 

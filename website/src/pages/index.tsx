@@ -18,6 +18,31 @@ function HomepageHeader() {
             {siteConfig.title}
           </Heading>
           <p className={styles.heroSubtitle}>{siteConfig.tagline}</p>
+          
+          {/* Code Snippet Preview - Phase 2 Enhancement */}
+          <div className={styles.heroVisual}>
+            <div className={styles.heroCard}>
+              <div className={styles.codeSnippet}>
+                <div className={styles.codeHeader}>
+                  <span className={styles.codeDot} style={{background: '#ff5f56'}}></span>
+                  <span className={styles.codeDot} style={{background: '#ffbd2e'}}></span>
+                  <span className={styles.codeDot} style={{background: '#27c93f'}}></span>
+                </div>
+                <pre className={styles.codeContent}>
+                  <code>{`// Build autonomous AI agents with confidence
+const platform = new AgenticPlatform({
+  reliability: "guaranteed",
+  security: "architectural",
+  governance: "compliant",
+  intelligence: "reasoning-powered"
+});
+
+await platform.deploy();`}</code>
+                </pre>
+              </div>
+            </div>
+          </div>
+          
           <div className={styles.buttons}>
             <Link
               className="button button--primary button--lg"
